@@ -1,6 +1,6 @@
-# USB Relay V3.0 – BLE 4-Channel Tester & Encrypted PLC Vault
+# DigiSwitch Key – BLE 4-Channel Tester & Encrypted PLC Vault
 
-A compact, pocket-sized **4-channel relay controller** and **AES-256 encrypted password vault** built around the **ESP32-C3 SuperMini**. Designed specifically for industrial automation engineers, commissioning technicians, and maintenance personnel to simulate 24V signals (PLC digital inputs, VFD control terminals) and securely store project-specific credentials on the go.
+A compact, pocket-sized **4-channel relay controller** and **AES-256 encrypted credential vault** built around the **ESP32-C3 SuperMini**. Designed specifically for industrial automation engineers, commissioning technicians, and maintenance personnel to simulate 24V signals (PLC digital inputs, VFD control terminals) and securely store project-specific passwords on the go.
 
 Controlled directly from any mobile phone or laptop browser via **Web Bluetooth (BLE)** — no native app installation required.
 
@@ -8,10 +8,10 @@ Controlled directly from any mobile phone or laptop browser via **Web Bluetooth 
 
 ## ✨ Features
 
-* **4-Channel Relay Control:** Instant, zero-latency switching via Web Bluetooth (`writeValueWithoutResponse`).
+* **4-Channel Digital/Relay Switching:** Instant, zero-latency control via Web Bluetooth (`writeValueWithoutResponse`).
 * **Toggle & Pulse Modes:** Individual mode selector for each channel — switch between standard latching mode and **500 ms momentary pulse** mode.
 * **Two-Way State Synchronization:** Real-time feedback (`BLE Notify`) keeps the web UI in sync across reconnections or hardware resets.
-* **Hardware Panic Button:** Physical push-button (`GPIO7`) immediately turns off all relays and updates the web interface.
+* **Hardware Panic Button:** Physical push-button (`GPIO7`) immediately turns off all channels and updates the web interface.
 * **RGB Status Indicator (`GPIO6`):** Integrated WS2812B LED indicates device status:
   * 🔵 **Blue:** Advertising / Ready to connect
   * 🟢 **Green:** Connected to client
@@ -46,7 +46,7 @@ The hardware is based on an **ESP32-C3 SuperMini** driving 4 miniature relays vi
 ### 1. Flashing the Firmware (Arduino IDE)
 1. Install the **ESP32 board package** in Arduino IDE.
 2. Select **ESP32C3 Dev Module** under *Tools -> Board*.
-3. Open the firmware sketch (`.ino`), and change the default `MASTER_PIN` to your own password:
+3. Open `firmware/digiswitch_key.ino`, and change the default `MASTER_PIN` to your own password:
    ```cpp
    const String MASTER_PIN = "1234"; // Change this before uploading!
    ```
@@ -54,9 +54,9 @@ The hardware is based on an **ESP32-C3 SuperMini** driving 4 miniature relays vi
 
 ### 2. Hosting the Web Interface (GitHub Pages)
 Web Bluetooth requires a secure **HTTPS** connection:
-1. Upload `index.html` to a public GitHub repository.
+1. Fork or upload this repository to your GitHub account (e.g., `digiswitch-key`).
 2. Go to **Settings -> Pages**, select the `main` branch (`/root`), and click **Save**.
-3. Open your generated `https://YOUR_USERNAME.github.io/YOUR_REPO/` URL.
+3. Open your generated `https://github.io` URL.
 
 ### 3. Browser Compatibility
 * **Android / Windows / macOS / Linux:** Google Chrome, Microsoft Edge, or Opera *(on Linux, ensure `#enable-web-bluetooth` is enabled in `chrome://flags`)*.
@@ -66,9 +66,18 @@ Web Bluetooth requires a secure **HTTPS** connection:
 
 ## 📁 Repository Structure
 
-* `/firmware/` – Arduino C++ source code for ESP32-C3
-* `/hardware/` – EAGLE schematic & PCB design files
-* `index.html` – Single-file Web Bluetooth frontend (hosted via GitHub Pages)
+```text
+digiswitch-key/
+├── firmware/
+│   └── digiswitch_key.ino      # ESP32-C3 Arduino firmware
+├── hardware/
+│   ├── digiswitch_key.sch      # EAGLE schematic
+│   └── schematic.png           # Schematic preview
+├── index.html                  # Web Bluetooth frontend (GitHub Pages)
+├── README.md                   # Project documentation
+├── LICENSE                     # MIT License
+└── .gitignore                  # Excludes CSV backups & temporary build files
+```
 
 ---
 

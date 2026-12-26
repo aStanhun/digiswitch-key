@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DigiSwitch_Key</title>
+    <title>DigiSwitch Key</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #121212; color: #ffffff; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
         h1 { font-size: 1.4rem; margin-bottom: 6px; }
@@ -45,7 +45,7 @@
     </style>
 </head>
 <body>
-    <h1>DigiSwitch_Key</h1>
+    <h1>DigiSwitch Key</h1>
     <div id="status">Nincs csatlakoztatva</div>
     <button id="connectBtn" class="top-btn">Csatlakozás (BLE)</button>
     <button id="disconnectBtn" class="top-btn">Lecsatlakozás</button>
@@ -53,7 +53,7 @@
     <button id="panicBtn">MINDEN KIKAPCSOLÁSA</button>
     <div id="vaultWrapper">
         <button id="vaultToggleBtn">
-            <span id="vaultTitle">🔒 Projekt Jelszavak (AES-256)</span>
+            <span id="vaultTitle">🔒 Projekt Jelszavak</span>
             <span id="vaultArrow">▼</span>
         </button>
         <div id="authBox">
@@ -212,7 +212,7 @@
                 rxChar = await service.getCharacteristic(RX_CHAR_UUID); txChar = await service.getCharacteristic(TX_CHAR_UUID);
                 await txChar.startNotifications(); txChar.addEventListener("characteristicvaluechanged", handleNotifications);
                 await rxChar.writeValueWithoutResponse(enc.encode("SYNC"));
-                statusText.innerText = "Csatlakozva: USB relay V3.0"; statusText.style.color = "#00e676";
+                statusText.innerText = "Csatlakozva: DigiSwitch Key"; statusText.style.color = "#00e676";
                 connectBtn.style.display = "none"; disconnectBtn.style.display = "block"; panicBtn.style.display = "block"; vaultWrapper.style.display = "flex";
                 buttons.forEach(b => b.disabled = false);
             } catch (e) { statusText.innerText = "Hiba: " + e.message; }

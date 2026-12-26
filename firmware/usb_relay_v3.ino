@@ -225,7 +225,7 @@ void setup() {
 
   setLedColor(0, 0, BRIGHTNESS);
 
-  BLEDevice::init("USB_Relay");
+  BLEDevice::init("DigiSwitch_Key");
   pServer = BLEDevice::createServer();
   pServer->setCallbacks(new MyServerCallbacks());
 

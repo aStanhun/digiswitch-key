@@ -42,14 +42,18 @@
         .csv-row { display: flex; gap: 8px; margin-top: 4px; }
         .csv-btn { flex: 1; background-color: #263238; color: #b0bec5; border: 1px solid #37474f; padding: 9px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer; }
         .csv-btn:active { background-color: #37474f; }
+        .sel-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #bbb; cursor: pointer; }
+        .sel-chk { accent-color: #2979ff; width: 16px; height: 16px; }
+        #batchBtn { margin-top: 12px; background-color: #00838f; color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: bold; width: 100%; max-width: 400px; cursor: pointer; display: none; }
     </style>
 </head>
 <body>
     <h1>DigiSwitch Key</h1>
     <div id="status">Nincs csatlakoztatva</div>
-    <button id="connectBtn" class="top-btn">Csatlakozás (BLE)</button>
+    <button id="connectBtn" class="top-btn">Csatlakozás</button>
     <button id="disconnectBtn" class="top-btn">Lecsatlakozás</button>
     <div class="grid" id="relayGrid"></div>
+    <button id="batchBtn">KIJELÖLTEK INDÍTÁSA</button>
     <button id="panicBtn">MINDEN KIKAPCSOLÁSA</button>
     <div id="vaultWrapper">
         <button id="vaultToggleBtn">
@@ -91,6 +95,8 @@
         const grid = document.getElementById("relayGrid"), statusText = document.getElementById("status");
         const connectBtn = document.getElementById("connectBtn"), disconnectBtn = document.getElementById("disconnectBtn");
         const panicBtn = document.getElementById("panicBtn"), vaultWrapper = document.getElementById("vaultWrapper");
+        const selectedRelays = [false, false, false, false];
+        const batchBtn = document.getElementById("batchBtn");
         const vaultToggleBtn = document.getElementById("vaultToggleBtn"), vaultTitle = document.getElementById("vaultTitle");
         const vaultArrow = document.getElementById("vaultArrow"), authBox = document.getElementById("authBox");
         const pinInput = document.getElementById("pinInput"), unlockBtn = document.getElementById("unlockBtn");
@@ -150,7 +156,18 @@
             cb.onchange = (e) => { pulseModes[idx] = e.target.checked; modeLabel.innerText = e.target.checked ? "Impulzus (0.5s)" : "Kapcsoló"; modeLabel.style.color = e.target.checked ? "#ff9100" : "#999"; };
             const slider = document.createElement("span"); slider.className = "slider";
             label.appendChild(cb); label.appendChild(slider); modeRow.appendChild(modeLabel); modeRow.appendChild(label);
-            card.appendChild(btn); card.appendChild(modeRow); grid.appendChild(card);
+            const selRow = document.createElement("label");
+            selRow.className = "sel-row";
+            const selChk = document.createElement("input");
+            selChk.type = "checkbox";
+            selChk.className = "sel-chk";
+            selChk.onchange = (e) => {
+                selectedRelays[idx] = e.target.checked;
+                batchBtn.style.display = selectedRelays.some(Boolean) ? "block" : "none";
+            };
+            selRow.append(selChk, " Kijelölés");
+            card.append(btn, modeRow, selRow);
+            grid.appendChild(card);
         });
 
         function updateUI() { buttons.forEach((b, i) => b.classList.toggle("active", relayStates[i])); }
@@ -181,7 +198,7 @@
                 updateUI();
             } else if (msg === "AUTH_OK") {
                 isUnlocked = true; pinInput.value = ""; authBox.style.display = "none"; vaultContent.style.display = "flex";
-                vaultTitle.innerText = "🔓 Projekt Jelszavak (AES-256)"; vaultArrow.innerText = "▲";
+                vaultTitle.innerText = "🔓 Projekt Jelszavak"; vaultArrow.innerText = "▲";
             } else if (msg.startsWith("AUTH_FAIL:")) {
                 authError.innerText = "Hibás jelszó! Hátralévő próbálkozás: " + msg.substring(10); authError.style.display = "block"; pinInput.value = "";
             } else if (msg.startsWith("AUTH_LOCK:")) {
@@ -198,7 +215,7 @@
             statusText.innerText = "Kapcsolat bontva"; statusText.style.color = "#ff5252";
             connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none";
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
-            vaultTitle.innerText = "🔒 Projekt Jelszavak (AES-256)"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
+            vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
         }
 
         connectBtn.onclick = async () => {
@@ -221,6 +238,12 @@
         disconnectBtn.onclick = () => { if (bleDevice && bleDevice.gatt.connected) bleDevice.gatt.disconnect(); };
         async function triggerRelay(i) { if (rxChar) await rxChar.writeValueWithoutResponse(enc.encode(pulseModes[i] ? `${i + 1}:P` : `${i + 1}:${!relayStates[i] ? 1 : 0}`)); }
         panicBtn.onclick = async () => { if (rxChar) await rxChar.writeValueWithoutResponse(enc.encode("OFF")); };
+        batchBtn.onclick = async () => {
+            if (!rxChar) return;
+            const pat = selectedRelays.map((s, i) => !s ? "-" : (pulseModes[i] ? "P" : (relayStates[i] ? "0" : "1"))).join("");
+            await rxChar.writeValueWithoutResponse(enc.encode("M:" + pat));
+        };
+
 
         document.getElementById("addBtn").onclick = async () => {
             if (!rxChar || !isUnlocked || !cryptoKey) return;
@@ -258,6 +281,13 @@
             }
             alert(`Sikeresen betöltve és titkosítva: ${added} db projekt!`); csvFileInput.value = "";
         };
+
+        batchBtn.onclick = async () => {
+        if (!rxChar) return;
+        const pat = selectedRelays.map((s, i) => !s ? "-" : (pulseModes[i] ? "P" : (relayStates[i] ? "0" : "1"))).join("");
+        await rxChar.writeValueWithoutResponse(enc.encode("M:" + pat));
+};
+
     </script>
 </body>
 </html>

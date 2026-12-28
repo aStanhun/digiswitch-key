@@ -16,6 +16,7 @@
         .relay-btn { background-color: #242424; border: 2px solid #383838; color: #ccc; padding: 20px 10px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; transition: all 0.1s; user-select: none; touch-action: manipulation; }
         .relay-btn.active { background-color: #00c853; border-color: #00e676; color: #000; box-shadow: 0 0 15px rgba(0, 200, 83, 0.4); }
         .relay-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .mode-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: #999; padding: 0 4px; }
         .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .2s; border-radius: 22px; }
@@ -41,16 +42,13 @@
         .csv-row { display: flex; gap: 8px; margin-top: 4px; }
         .csv-btn { flex: 1; background-color: #263238; color: #b0bec5; border: 1px solid #37474f; padding: 9px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer; }
         .csv-btn:active { background-color: #37474f; }
-        .ctrl-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px; }
-        .sel-chk { accent-color: #00838f; width: 20px; height: 20px; cursor: pointer; margin: 0; }
-        .sel-chk:disabled { opacity: 0.4; cursor: not-allowed; }
-        .sel-chk { accent-color: #00838f; width: 16px; height: 16px; }
-        .card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.relay-btn { width: 100%; }
-.mode-row, .sel-row { font-size: 0; padding: 0; }
-.sel-chk { accent-color: #00c853; width: 18px; height: 18px; }
-
+        .sel-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #bbb; cursor: pointer; }
+        .sel-chk { accent-color: #2979ff; width: 16px; height: 16px; }
         #batchBtn { margin-top: 12px; background-color: #00838f; color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: bold; width: 100%; max-width: 400px; cursor: pointer; display: none; }
+        .card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .relay-btn { width: 100%; }
+        .mode-row, .sel-row { font-size: 0; padding: 0; }
+        .sel-chk { accent-color: #00c853; width: 18px; height: 18px; }
     </style>
 </head>
 <body>
@@ -155,6 +153,8 @@
             const card = document.createElement("div"); card.className = "card";
             const btn = document.createElement("button"); btn.className = "relay-btn"; btn.innerText = name; btn.disabled = true;
             btn.onclick = () => triggerRelay(idx); buttons.push(btn);
+            const modeRow = document.createElement("div"); modeRow.className = "mode-row";
+            const modeLabel = document.createElement("span"); modeLabel.innerText = "Kapcsoló";
             const label = document.createElement("label"); label.className = "switch";
             const cb = document.createElement("input"); cb.type = "checkbox";
             cb.onchange = (e) => { pulseModes[idx] = e.target.checked; modeLabel.innerText = e.target.checked ? "Impulzus (0.5s)" : "Kapcsoló"; modeLabel.style.color = e.target.checked ? "#ff9100" : "#999"; };

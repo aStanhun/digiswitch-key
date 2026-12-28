@@ -213,7 +213,7 @@
         function onDisconnected() {
             isUnlocked = false; cryptoKey = null; projects = []; projectList.innerHTML = ""; pinInput.value = ""; authError.style.display = "none";
             statusText.innerText = "Kapcsolat bontva"; statusText.style.color = "#ff5252";
-            connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none";
+            connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none"; atchBtn.style.display = "none";
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
             vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
         }

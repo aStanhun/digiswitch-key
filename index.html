@@ -157,6 +157,7 @@
             const modeLabel = document.createElement("span"); modeLabel.innerText = "Kapcsoló";
             const label = document.createElement("label"); label.className = "switch";
             const cb = document.createElement("input"); cb.type = "checkbox";
+            cb.disabled = true;
             cb.onchange = (e) => { pulseModes[idx] = e.target.checked; modeLabel.innerText = e.target.checked ? "Impulzus (0.5s)" : "Kapcsoló"; modeLabel.style.color = e.target.checked ? "#ff9100" : "#999"; };
             const slider = document.createElement("span"); slider.className = "slider";
             label.appendChild(cb); label.appendChild(slider); modeRow.appendChild(modeLabel); modeRow.appendChild(label);
@@ -218,12 +219,13 @@
         function onDisconnected() {
             isUnlocked = false; cryptoKey = null; projects = []; projectList.innerHTML = ""; pinInput.value = ""; authError.style.display = "none";
             statusText.innerText = "Kapcsolat bontva"; statusText.style.color = "#ff5252";
-            connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none"; atchBtn.style.display = "none";
+            connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none"; batchBtn.style.display = "none";
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
             vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
             document.querySelectorAll(".sel-chk").forEach(c => { c.disabled = true; c.checked = false; });
             selectedRelays.fill(false);
             batchBtn.style.display = "none";
+            document.querySelectorAll(".switch input").forEach(c => { c.disabled = true; c.checked = false; });
         }
 
         connectBtn.onclick = async () => {
@@ -241,6 +243,7 @@
                 connectBtn.style.display = "none"; disconnectBtn.style.display = "block"; panicBtn.style.display = "block"; vaultWrapper.style.display = "flex";
                 buttons.forEach(b => b.disabled = false);
                 document.querySelectorAll(".sel-chk").forEach(c => c.disabled = false);
+                document.querySelectorAll(".switch input").forEach(c => c.disabled = false);
             } catch (e) { statusText.innerText = "Hiba: " + e.message; }
         };
 

@@ -224,7 +224,8 @@
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
             vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
             document.querySelectorAll(".sel-chk").forEach(c => { c.disabled = true; c.checked = false; });
-            selectedRelays.fill(false);
+            selectedRelays.fill(false); pulseModes.fill(false);
+
             batchBtn.style.display = "none";
             document.querySelectorAll(".switch input").forEach(c => { c.disabled = true; c.checked = false; });
         }

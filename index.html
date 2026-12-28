@@ -161,6 +161,7 @@
             const selChk = document.createElement("input");
             selChk.type = "checkbox";
             selChk.className = "sel-chk";
+            selChk.disabled = true;
             selChk.onchange = (e) => {
                 selectedRelays[idx] = e.target.checked;
                 batchBtn.style.display = selectedRelays.some(Boolean) ? "block" : "none";
@@ -216,6 +217,9 @@
             connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none"; atchBtn.style.display = "none";
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
             vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
+            document.querySelectorAll(".sel-chk").forEach(c => { c.disabled = true; c.checked = false; });
+            selectedRelays.fill(false);
+            batchBtn.style.display = "none";
         }
 
         connectBtn.onclick = async () => {
@@ -232,6 +236,7 @@
                 statusText.innerText = "Csatlakozva: DigiSwitch Key"; statusText.style.color = "#00e676";
                 connectBtn.style.display = "none"; disconnectBtn.style.display = "block"; panicBtn.style.display = "block"; vaultWrapper.style.display = "flex";
                 buttons.forEach(b => b.disabled = false);
+                document.querySelectorAll(".sel-chk").forEach(c => c.disabled = false);
             } catch (e) { statusText.innerText = "Hiba: " + e.message; }
         };
 

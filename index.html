@@ -189,8 +189,8 @@
                 if (p.desc) { const descEl = document.createElement("span"); descEl.className = "proj-desc"; descEl.innerText = p.desc; info.appendChild(descEl); }
                 const passEl = document.createElement("span"); passEl.className = "proj-pass"; passEl.innerText = p.pass; info.appendChild(passEl);
                 const actions = document.createElement("div"); actions.className = "proj-actions";
-                const copyBtn = document.createElement("button"); copyBtn.className = "copy-btn"; copyBtn.innerText = "Másol";
-                copyBtn.onclick = () => { navigator.clipboard.writeText(p.pass); copyBtn.innerText = "Kész!"; setTimeout(() => copyBtn.innerText = "Másol", 1200); };
+                const copyBtn = document.createElement("button"); copyBtn.className = "copy-btn"; copyBtn.innerText = "Copy";
+                copyBtn.onclick = () => { navigator.clipboard.writeText(p.pass); copyBtn.innerText = "Kész!"; setTimeout(() => copyBtn.innerText = "Copy", 1200); };
                 const delBtn = document.createElement("button"); delBtn.className = "del-btn"; delBtn.innerText = "X";
                 delBtn.onclick = async () => { if (confirm("Törlöd: " + p.id + "?")) await rxChar.writeValue(enc.encode("DEL:" + idx)); };
                 actions.appendChild(copyBtn); actions.appendChild(delBtn); item.appendChild(info); item.appendChild(actions); projectList.appendChild(item);
@@ -205,11 +205,11 @@
                 updateUI();
             } else if (msg === "AUTH_OK") {
                 isUnlocked = true; pinInput.value = ""; authBox.style.display = "none"; vaultContent.style.display = "flex";
-                vaultTitle.innerText = "🔓 Projekt Jelszavak"; vaultArrow.innerText = "▲";
+                vaultTitle.innerText = "🔓 Project passwords"; vaultArrow.innerText = "▲";
             } else if (msg.startsWith("AUTH_FAIL:")) {
-                authError.innerText = "Hibás jelszó! Hátralévő próbálkozás: " + msg.substring(10); authError.style.display = "block"; pinInput.value = "";
+                authError.innerText = "Incorrect password! Remaining attempts: " + msg.substring(10); authError.style.display = "block"; pinInput.value = "";
             } else if (msg.startsWith("AUTH_LOCK:")) {
-                authError.innerText = "Zárolva még " + msg.substring(10) + " mp-ig."; authError.style.display = "block"; pinInput.value = "";
+                authError.innerText = "Still locked " + msg.substring(10) + " sec."; authError.style.display = "block"; pinInput.value = "";
             } else if (msg === "P_START") { projects = []; }
             else if (msg.startsWith("P:")) {
                 const decrypted = await decryptText(msg.substring(2));

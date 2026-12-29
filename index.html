@@ -54,34 +54,34 @@
 </head>
 <body>
     <h1>DigiSwitch Key</h1>
-    <div id="status">Nincs csatlakoztatva</div>
-    <button id="connectBtn" class="top-btn">Csatlakozás</button>
-    <button id="disconnectBtn" class="top-btn">Lecsatlakozás</button>
+    <div id="status">No connection</div>
+    <button id="connectBtn" class="top-btn">Connection</button>
+    <button id="disconnectBtn" class="top-btn">Disconnected</button>
     <div class="grid" id="relayGrid"></div>
-    <button id="batchBtn">KIJELÖLTEK INDÍTÁSA</button>
-    <button id="panicBtn">MINDEN KIKAPCSOLÁSA</button>
+    <button id="batchBtn">Selected Switch</button>
+    <button id="panicBtn">Turn Off</button>
     <div id="vaultWrapper">
         <button id="vaultToggleBtn">
-            <span id="vaultTitle">🔒 Projekt Jelszavak</span>
+            <span id="vaultTitle">🔒 Projekt passwords</span>
             <span id="vaultArrow">▼</span>
         </button>
         <div id="authBox">
-            <input type="password" id="pinInput" placeholder="Add meg a mesterjelszót...">
-            <button id="unlockBtn" class="blue-btn">Feloldás</button>
+            <input type="password" id="pinInput" placeholder="Password">
+            <button id="unlockBtn" class="blue-btn">Unlock</button>
             <div id="authError" style="color: #ff5252; font-size: 0.85rem; display: none;"></div>
         </div>
         <div id="vaultContent">
             <div class="input-box">
-                <input type="text" id="projId" placeholder="Projektszám (pl. PRJ-2026-12)">
-                <input type="text" id="projDesc" placeholder="Eszköz / Megjegyzés (pl. G120C / S7-1200)">
-                <input type="text" id="projPass" placeholder="Jelszó / PIN">
-                <button id="addBtn" class="blue-btn">Titkosított mentés</button>
+                <input type="text" id="projId" placeholder="Project number (e.g. PRJ-2026-12)">
+                <input type="text" id="projDesc" placeholder="Device (e.g. G120C / S7-1200)">
+                <input type="text" id="projPass" placeholder="Password">
+                <button id="addBtn" class="blue-btn">Save</button>
             </div>
-            <input type="text" id="searchInput" placeholder="Keresés projektszámra vagy eszközre...">
+            <input type="text" id="searchInput" placeholder="Search by project number or device">
             <div id="projectList" style="display: flex; flex-direction: column; gap: 8px;"></div>
             <div class="csv-row">
-                <button id="exportCsvBtn" class="csv-btn">📥 CSV Mentés</button>
-                <button id="importCsvBtn" class="csv-btn">📤 CSV Betöltés</button>
+                <button id="exportCsvBtn" class="csv-btn">📥 CSV Save</button>
+                <button id="importCsvBtn" class="csv-btn">📤 CSV Loading</button>
                 <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
             </div>
         </div>
@@ -219,10 +219,10 @@
 
         function onDisconnected() {
             isUnlocked = false; cryptoKey = null; projects = []; projectList.innerHTML = ""; pinInput.value = ""; authError.style.display = "none";
-            statusText.innerText = "Kapcsolat bontva"; statusText.style.color = "#ff5252";
+            statusText.innerText = "Connection terminated"; statusText.style.color = "#ff5252";
             connectBtn.style.display = "block"; disconnectBtn.style.display = "none"; panicBtn.style.display = "none"; batchBtn.style.display = "none";
             vaultWrapper.style.display = "none"; authBox.style.display = "none"; vaultContent.style.display = "none";
-            vaultTitle.innerText = "🔒 Projekt Jelszavak"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
+            vaultTitle.innerText = "🔒 Project passwords"; vaultArrow.innerText = "▼"; buttons.forEach(b => b.disabled = true);
             document.querySelectorAll(".sel-chk").forEach(c => { c.disabled = true; c.checked = false; });
             selectedRelays.fill(false); pulseModes.fill(false);
 
@@ -232,16 +232,16 @@
 
         connectBtn.onclick = async () => {
             try {
-                statusText.innerText = "Keresés...";
+                statusText.innerText = "Search...";
                 bleDevice = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE_UUID] }] });
                 bleDevice.addEventListener("gattserverdisconnected", onDisconnected);
-                statusText.innerText = "Kapcsolódás...";
+                statusText.innerText = "Connection...";
                 const server = await bleDevice.gatt.connect();
                 const service = await server.getPrimaryService(SERVICE_UUID);
                 rxChar = await service.getCharacteristic(RX_CHAR_UUID); txChar = await service.getCharacteristic(TX_CHAR_UUID);
                 await txChar.startNotifications(); txChar.addEventListener("characteristicvaluechanged", handleNotifications);
                 await rxChar.writeValueWithoutResponse(enc.encode("SYNC"));
-                statusText.innerText = "Csatlakozva: DigiSwitch Key"; statusText.style.color = "#00e676";
+                statusText.innerText = "Connecting: DigiSwitch Key"; statusText.style.color = "#00e676";
                 connectBtn.style.display = "none"; disconnectBtn.style.display = "block"; panicBtn.style.display = "block"; vaultWrapper.style.display = "flex";
                 buttons.forEach(b => b.disabled = false);
                 document.querySelectorAll(".sel-chk").forEach(c => c.disabled = false);
@@ -264,13 +264,13 @@
             const id = document.getElementById("projId").value.replaceAll("|", "-").trim();
             const desc = document.getElementById("projDesc").value.replaceAll("|", "-").trim();
             const pass = document.getElementById("projPass").value.replaceAll("|", "-").trim();
-            if (!id || !pass) return alert("A projektszám és a jelszó kötelező!");
+            if (!id || !pass) return alert("The project number and password are required!");
             await rxChar.writeValue(enc.encode("ADD:" + await encryptText(`${id}|${desc}|${pass}`)));
             document.getElementById("projId").value = ""; document.getElementById("projDesc").value = ""; document.getElementById("projPass").value = "";
         };
 
         document.getElementById("exportCsvBtn").onclick = () => {
-            if (!projects.length) return alert("Nincs mentett projekt az exportáláshoz!");
+            if (!projects.length) return alert("There is no saved project to export!");
             let csv = "\uFEFFProjektszam;Eszkoz_Megjegyzes;Jelszo\n";
             projects.forEach(p => { csv += `${p.id.replaceAll(";", ",")};${p.desc.replaceAll(";", ",")};${p.pass.replaceAll(";", ",")}\n`; });
             const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));

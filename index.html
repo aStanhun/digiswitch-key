@@ -271,10 +271,10 @@
 
         document.getElementById("exportCsvBtn").onclick = () => {
             if (!projects.length) return alert("There is no saved project to export!");
-            let csv = "\uFEFFProjektszam;Eszkoz_Megjegyzes;Jelszo\n";
+            let csv = "\uFEFFProject_number;Device;Password\n";
             projects.forEach(p => { csv += `${p.id.replaceAll(";", ",")};${p.desc.replaceAll(";", ",")};${p.pass.replaceAll(";", ",")}\n`; });
             const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-            const a = document.createElement("a"); a.href = url; a.download = `USB_Relay_Projektek_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+            const a = document.createElement("a"); a.href = url; a.download = `DigiSwitch_Key_projects_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
             URL.revokeObjectURL(url);
         };
 

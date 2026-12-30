@@ -185,7 +185,7 @@
                 if (f && !p.id.toLowerCase().includes(f) && !p.desc.toLowerCase().includes(f)) return;
                 const item = document.createElement("div"); item.className = "proj-item";
                 const info = document.createElement("div"); info.className = "proj-info";
-                const idEl = document.createElement("span"); idEl.className = "proj-id"; idEl.innerText = p.id; info.appendChild(idEl);
+                const idEl = document.createElement("span"); idEl.className = "proj-id"; idEl.innerText = `#${idx + 1} – ${p.id}`; info.appendChild(idEl);
                 if (p.desc) { const descEl = document.createElement("span"); descEl.className = "proj-desc"; descEl.innerText = p.desc; info.appendChild(descEl); }
                 const passEl = document.createElement("span"); passEl.className = "proj-pass"; passEl.innerText = p.pass; info.appendChild(passEl);
                 const actions = document.createElement("div"); actions.className = "proj-actions";

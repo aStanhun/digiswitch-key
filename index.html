@@ -190,9 +190,9 @@
                 const passEl = document.createElement("span"); passEl.className = "proj-pass"; passEl.innerText = p.pass; info.appendChild(passEl);
                 const actions = document.createElement("div"); actions.className = "proj-actions";
                 const copyBtn = document.createElement("button"); copyBtn.className = "copy-btn"; copyBtn.innerText = "Copy";
-                copyBtn.onclick = () => { navigator.clipboard.writeText(p.pass); copyBtn.innerText = "Kész!"; setTimeout(() => copyBtn.innerText = "Copy", 1200); };
+                copyBtn.onclick = () => { navigator.clipboard.writeText(p.pass); copyBtn.innerText = "Done!"; setTimeout(() => copyBtn.innerText = "Copy", 1200); };
                 const delBtn = document.createElement("button"); delBtn.className = "del-btn"; delBtn.innerText = "X";
-                delBtn.onclick = async () => { if (confirm("Törlöd: " + p.id + "?")) await rxChar.writeValue(enc.encode("DEL:" + idx)); };
+                delBtn.onclick = async () => { if (confirm("Delete the " + p.id + "?")) await rxChar.writeValue(enc.encode("DEL:" + idx)); };
                 actions.appendChild(copyBtn); actions.appendChild(delBtn); item.appendChild(info); item.appendChild(actions); projectList.appendChild(item);
             });
         }
@@ -246,7 +246,7 @@
                 buttons.forEach(b => b.disabled = false);
                 document.querySelectorAll(".sel-chk").forEach(c => c.disabled = false);
                 document.querySelectorAll(".switch input").forEach(c => c.disabled = false);
-            } catch (e) { statusText.innerText = "Hiba: " + e.message; }
+            } catch (e) { statusText.innerText = "Fault: " + e.message; }
         };
 
         disconnectBtn.onclick = () => { if (bleDevice && bleDevice.gatt.connected) bleDevice.gatt.disconnect(); };
@@ -293,7 +293,7 @@
                     if (id && pass) { await rxChar.writeValue(enc.encode("ADD:" + await encryptText(`${id}|${desc}|${pass}`))); await new Promise(r => setTimeout(r, 80)); added++; }
                 }
             }
-            alert(`Sikeresen betöltve és titkosítva: ${added} db projekt!`); csvFileInput.value = "";
+            alert(`Successfully loaded and encrypted: ${added} projects!`); csvFileInput.value = "";
         };
 
         batchBtn.onclick = async () => {

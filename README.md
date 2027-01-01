@@ -9,17 +9,19 @@ Controlled directly from any mobile phone or laptop browser via **Web Bluetooth 
 ## ✨ Features
 
 * **4-Channel Digital/Relay Switching:** Instant, zero-latency control via Web Bluetooth (`writeValueWithoutResponse`).
-* **Toggle & Pulse Modes:** Individual mode selector for each channel — switch between standard latching mode and **500 ms momentary pulse** mode.
+* **Toggle & Pulse Modes:** Individual mode switch for each channel — toggle between standard latching mode and **500 ms momentary pulse** mode.
+* **Multi-Channel Batch Control (`Selected Switch`):** Select any combination of channels using the checkboxes and trigger them simultaneously in a single BLE command while respecting each channel's individual Toggle/Pulse setting.
 * **Two-Way State Synchronization:** Real-time feedback (`BLE Notify`) keeps the web UI in sync across reconnections or hardware resets.
-* **Hardware Panic Button:** Physical push-button (`GPIO7`) immediately turns off all channels and updates the web interface.
+* **Hardware Panic Button (`Turn Off`):** Physical push-button (`GPIO7`) or UI button immediately turns off all channels and updates the web interface.
 * **RGB Status Indicator (`GPIO6`):** Integrated WS2812B LED indicates device status:
   * 🔵 **Blue:** Advertising / Ready to connect
   * 🟢 **Green:** Connected to client
   * 🔴 **Red:** Disconnected / Wrong PIN / Lockout warning
   * ⚪ **White flash:** Hardware panic button triggered
-* **AES-256 Encrypted Project Vault:** Store project numbers, device notes (PLCs, VFDs, HMIs), and passwords directly inside the ESP32's non-volatile flash memory (`Preferences`).
+* **AES-256 Encrypted Project Vault:** Store numbered project entries (`#1`, `#2`, ...), device notes (PLCs, VFDs, HMIs), and passwords directly inside the ESP32's non-volatile flash memory (`Preferences`).
   * Client-side **AES-GCM 256-bit encryption** (PBKDF2 key derivation) ensures only unreadable ciphertext is stored on the flash.
   * Hardware **brute-force protection** locks authentication for 5 minutes after 3 failed PIN attempts.
+  * **Capacity:** Stores approximately **35–40 encrypted project entries** within the 4 KB NVS string limit, with automatic indexing (`#1`, `#2`, ...) to track usage.
   * **CSV Export & Import:** Easily back up or restore your encrypted project list using standard `.csv` files.
 
 ---
@@ -54,7 +56,7 @@ The hardware is based on an **ESP32-C3 SuperMini** driving 4 miniature relays vi
 
 ### 2. Hosting the Web Interface (GitHub Pages)
 Web Bluetooth requires a secure **HTTPS** connection:
-1. Fork or upload this repository to your GitHub account (e.g., `digiswitch-key`).
+1. Fork or upload this repository to your GitHub account (`digiswitch-key`).
 2. Go to **Settings -> Pages**, select the `main` branch (`/root`), and click **Save**.
 3. Open your generated `https://github.io` URL.
 

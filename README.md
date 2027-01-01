@@ -6,6 +6,10 @@ Controlled directly from any mobile phone or laptop browser via **Web Bluetooth 
 
 ---
 
+<p align="center">
+  <img src="images/ui_screenshot.png" alt="DigiSwitch Key Web UI" width="320">
+</p>
+
 ## ✨ Features
 
 * **4-Channel Digital/Relay Switching:** Instant, zero-latency control via Web Bluetooth (`writeValueWithoutResponse`).

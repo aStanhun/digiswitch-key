@@ -3,12 +3,11 @@
 A compact, pocket-sized **4-channel relay controller** and **AES-256 encrypted credential vault** built around the **ESP32-C3 SuperMini**. Designed specifically for industrial automation engineers, commissioning technicians, and maintenance personnel to simulate 24V signals (PLC digital inputs, VFD control terminals) and securely store project-specific passwords on the go.
 
 Controlled directly from any mobile phone or laptop browser via **Web Bluetooth (BLE)** — no native app installation required.
-
----
-
 <p align="center">
   <img src="images/ui_screenshot.png" alt="DigiSwitch Key Web UI" width="320">
 </p>
+
+---
 
 ## ✨ Features
 
